@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGT Imóveis — Encontre seu Imóvel Ideal em SP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C;--gold-l:#E8C96A;--gold-d:#9A7A30;
+  --blk:#060606;--d1:#0D0D0D;--d2:#141414;--d3:#1C1C1C;
+  --g2:#505050;--g3:#808080;--g4:#AAAAAA;
+  --lt:#F5F0E8;--wh:#FAFAF8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--blk);color:var(--wh);min-height:100vh;overflow-x:hidden}
+
+/* BG */
+.bg-fixed{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(201,168,76,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(201,168,76,.05) 0%,transparent 60%)}
+.bg-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(201,168,76,.03) 79px,rgba(201,168,76,.03) 80px),repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(201,168,76,.03) 79px,rgba(201,168,76,.03) 80px)}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem 3rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:30px;padding:.4rem 1rem;font-size:.72rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;animation:fade-down .6s ease}
+.hero-badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:300;color:var(--wh);letter-spacing:.15em;text-align:center;line-height:1;margin-bottom:.4rem;animation:fade-down .7s ease .1s both}
+.hero-logo span{color:var(--gold)}
+.hero-tagline{font-size:clamp(.75rem,2vw,.85rem);color:var(--g3);letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:2rem;animation:fade-down .7s ease .2s both}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;text-align:center;line-height:1.25;max-width:620px;margin-bottom:.85rem;animation:fade-down .7s ease .3s both}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:.88rem;color:var(--g3);text-align:center;max-width:480px;line-height:1.65;margin-bottom:2.5rem;animation:fade-down .7s ease .4s both}
+
+@keyframes fade-down{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* FORM CARD */
+.form-card{background:rgba(20,20,20,.95);border:1px solid rgba(201,168,76,.18);border-radius:24px;padding:2.25rem 2rem;width:100%;max-width:500px;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(201,168,76,.06);animation:fade-up .7s ease .4s both;position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--gold);margin-bottom:.3rem;text-align:center}
+.form-sub{font-size:.73rem;color:var(--g3);text-align:center;margin-bottom:1.5rem;line-height:1.5}
+.fg{margin-bottom:1rem}
+.fl{font-size:.65rem;color:var(--g4);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.38rem}
+.fi,.fs{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.7rem .9rem;color:var(--wh);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:all .2s}
+.fi:focus,.fs:focus{border-color:rgba(201,168,76,.45);background:rgba(201,168,76,.04);box-shadow:0 0 0 3px rgba(201,168,76,.07)}
+.fi::placeholder{color:var(--g2)}
+select.fs option{background:#1a1a1a;color:#fff}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-d) 100%);color:var(--blk);border:none;border-radius:12px;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.04em;transition:all .25s;position:relative;overflow:hidden;margin-top:.5rem}
+.submit-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,transparent 60%);opacity:0;transition:opacity .2s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.3)}
+.submit-btn:hover::after{opacity:1}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.privacy-note{font-size:.63rem;color:var(--g2);text-align:center;margin-top:.85rem;line-height:1.5}
+.privacy-note a{color:var(--g3);text-decoration:none}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:1rem 0}
+.success-icon{font-size:3rem;margin-bottom:1rem;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.5rem}
+.success-sub{font-size:.8rem;color:var(--g3);line-height:1.6;max-width:300px;margin:0 auto 1.25rem}
+.wa-cta{display:inline-flex;align-items:center;gap:.5rem;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#25D366;border-radius:10px;padding:.65rem 1.25rem;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.wa-cta:hover{background:rgba(37,211,102,.22);transform:translateY(-1px)}
+
+/* SOCIAL PROOF */
+.proof-bar{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:2.5rem;animation:fade-up .7s ease .6s both}
+.proof-item{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--g3)}
+.proof-icon{font-size:1rem}
+.proof-n{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);font-weight:600}
+
+/* FEATURES */
+.features{position:relative;z-index:1;padding:3rem 1rem;max-width:960px;margin:0 auto}
+.features-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2rem);text-align:center;color:var(--gold);margin-bottom:.5rem}
+.features-sub{font-size:.8rem;color:var(--g3);text-align:center;margin-bottom:2rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.feat-card{background:rgba(20,20,20,.7);border:1px solid rgba(201,168,76,.1);border-radius:16px;padding:1.25rem;transition:all .2s}
+.feat-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-3px)}
+.feat-icon{font-size:1.5rem;margin-bottom:.6rem}
+.feat-title{font-size:.85rem;font-weight:600;color:var(--wh);margin-bottom:.3rem}
+.feat-desc{font-size:.72rem;color:var(--g3);line-height:1.5}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;text-align:center;padding:2rem 1rem;border-top:1px solid rgba(201,168,76,.08)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.3rem}
+.footer-info{font-size:.7rem;color:var(--g3);line-height:1.6}
+.footer-wa{display:inline-flex;align-items:center;gap:.4rem;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.2);color:#25D366;border-radius:8px;padding:.35rem .85rem;font-size:.72rem;font-weight:600;text-decoration:none;margin-top:.75rem;transition:all .2s}
+.footer-wa:hover{background:rgba(37,211,102,.2)}
+
+/* LOADING */
+.btn-loading{display:none;align-items:center;justify-content:center;gap:.4rem}
+.btn-dots span{width:5px;height:5px;background:var(--blk);border-radius:50%;display:inline-block;animation:bdot .8s ease-in-out infinite}
+.btn-dots span:nth-child(2){animation-delay:.15s}
+.btn-dots span:nth-child(3){animation-delay:.3s}
+@keyframes bdot{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--d3);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:.65rem 1.25rem;font-size:.8rem;color:var(--gold);z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:rgba(200,60,60,.4);color:#ff9090}
+.toast.ok{border-color:rgba(29,185,84,.35);color:#5dda8a}
+
+@media(max-width:480px){
+  .form-card{padding:1.5rem 1.1rem;border-radius:16px}
+  .fr{grid-template-columns:1fr}
+  .proof-bar{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fixed">
+  <div class="bg-grad"></div>
+  <div class="bg-lines"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    SP · Toda São Paulo & Interior · Especialista Imóveis
+  </div>
+  <div class="hero-logo">IGT <span>Imóveis</span></div>
+  <div class="hero-tagline">Corretor Claudinei · CRECI SP-F 203.496-F · 8 anos de experiência</div>
+  <h1 class="hero-title">Encontre o imóvel <em>ideal</em> em São Paulo com quem realmente conhece o mercado</h1>
+  <p class="hero-sub">Do MCMV ao Altíssimo Padrão. Zona Sul, Zona Oeste, Zona Leste, Zona Norte, Centro e Interior. Atendimento personalizado, sem pressão, com o corretor certo para o seu perfil.</p>
+
+  <!-- FORM -->
+  <div class="form-card" id="formCard">
+    <div id="formContent">
+      <div class="form-title">Quero conhecer os imóveis</div>
+      <div class="form-sub">Preencha em 30 segundos — Claudinei entra em contato pelo WhatsApp</div>
+
+      <div class="fg">
+        <label class="fl">Seu nome completo *</label>
+        <input class="fi" type="text" id="f-nome" placeholder="Ex: João Silva" autocomplete="name">
+      </div>
+      <div class="fr">
+        <div class="fg">
+          <label class="fl">WhatsApp *</label>
+          <input class="fi" type="tel" id="f-tel" placeholder="(11) 99999-9999" autocomplete="tel">
+        </div>
+        <div class="fg">
+          <label class="fl">E-mail</label>
+          <input class="fi" type="email" id="f-email" placeholder="seu@email.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">O que você está buscando?</label>
+        <select class="fs" id="f-tipo">
+          <option value="">— Selecione —</option>
+          <option>Apartamento para morar</option>
+          <option>Casa para morar</option>
+          <option>Studio / Kitnet</option>
+          <option>Cobertura / Penthouse</option>
+          <option>Investimento / Renda</option>
+          <option>MCMV — Minha Casa Minha Vida</option>
+          <option>Imóvel comercial</option>
+          <option>Ainda estou pesquisando</option>
+        </select>
+      </div>
+
+      <!-- Zona + Bairro em cascata igual ao CRM -->
+      <div class="fr">
+        <div class="fg">
+          <label class="fl">Zona / Região</label>
+          <select class="fs" id="f-zona" onchange="filtrarBairrosForm()">
+            <option value="">— Selecione a Zona —</option>
+            <option value="Zona Sul">🔵 Zona Sul</option>
+            <option value="Zona Oeste">🟣 Zona Oeste</option>
+            <option value="Zona Leste">🟠 Zona Leste</option>
+            <option value="Zona Norte">🟢 Zona Norte</option>
+            <option value="Centro">⚪ Centro</option>
+            <option value="ABC">🟤 ABC / Grande SP</option>
+            <option value="Interior SP">🟡 Interior SP</option>
+            <option value="Aberto a sugestões">✨ Aberto a sugestões</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Bairro preferido <span id="f-bairro-hint" style="font-size:.62rem;color:var(--g2);font-weight:400">← selecione a zona</span></label>
+          <select class="fs" id="f-regiao" onchange="document.getElementById('f-bairro-txt').value=this.value" style="margin-bottom:.3rem">
+            <option value="">— Selecione a Zona primeiro —</option>
+          </select>
+          <input class="fi" id="f-bairro-txt" placeholder="Ou digite livremente..." style="font-size:.78rem">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="fl">Padrão do imóvel</label>
+        <select class="fs" id="f-orcamento">
+          <option value="">— Padrão do imóvel —</option>
+          <option>MCMV (até R$ 350k)</option>
+          <option>Médio Padrão (R$ 350k – R$ 800k)</option>
+          <option>Alto Padrão (R$ 800k – R$ 3M)</option>
+          <option>Altíssimo Padrão (acima de R$ 3M)</option>
+          <option>Ainda não sei — quero conhecer as opções</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+        <span id="btnText">✦ Quero ser atendido agora</span>
+        <span class="btn-loading" id="btnLoading">
+          <span class="btn-dots"><span></span><span></span><span></span></span>
+          Enviando...
+        </span>
+      </button>
+      <p class="privacy-note">🔒 Seus dados são usados apenas para contato. Sem spam, sem compartilhamento.</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🏛</div>
+      <div class="success-title">Recebido com sucesso!</div>
+      <div class="success-sub" id="successMsg">Claudinei entrará em contato com você em instantes! 🚀</div>
+      <a href="#" id="waCtaBtn" class="wa-cta" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.123.553 4.106 1.522 5.828L.044 23.899c-.073.322.213.608.535.535l6.097-1.478A11.935 11.935 0 0012 24c6.626 0 12-5.374 12-12S18.626 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.214-3.72.901.92-3.641-.234-.374A9.817 9.817 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        Falar diretamente no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="proof-bar">
+    <div class="proof-item"><span class="proof-icon">🏛</span><span><span class="proof-n">8</span> anos no mercado SP</span></div>
+    <div class="proof-item"><span class="proof-icon">📍</span><span>Toda SP & Interior</span></div>
+    <div class="proof-item"><span class="proof-icon">🏠</span><span>MCMV ao Altíssimo Padrão</span></div>
+    <div class="proof-item"><span class="proof-icon">⚡</span><span>Resposta em <span class="proof-n">1h</span></span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-title">Por que escolher a IGT Imóveis?</div>
+  <div class="features-sub">Atendimento humanizado com a eficiência de quem conhece cada bairro de SP</div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <div class="feat-title">Portfólio exclusivo</div>
+      <div class="feat-desc">Acesso a lançamentos e imóveis de construtoras antes de chegar ao mercado</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Inteligência de mercado</div>
+      <div class="feat-desc">Dados reais sobre valorização por bairro para você investir com segurança</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💳</div>
+      <div class="feat-title">Financiamento facilitado</div>
+      <div class="feat-desc">Parceria com os melhores bancos — simulação grátis e sem burocracia</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🏆</div>
+      <div class="feat-title">Do MCMV ao ultraluxo</div>
+      <div class="feat-desc">Do MCMV ao Altíssimo Padrão — atendimento especializado sem julgamento, com resultado em qualquer perfil</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">IGT Imóveis</div>
+  <div class="footer-info">
+    Claudinei · Corretor de Imóveis · CRECI SP-F 203.496-F<br>
+    São Paulo · Zona Sul · Zona Oeste · Zona Leste · Zona Norte · Centro · Interior
+  </div>
+  <a href="https://wa.me/5511999999999?text=Olá%20Claudinei!%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20imóveis." target="_blank" class="footer-wa" id="footerWa">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.123.553 4.106 1.522 5.828L.044 23.899c-.073.322.213.608.535.535l6.097-1.478A11.935 11.935 0 0012 24c6.626 0 12-5.374 12-12S18.626 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.214-3.72.901.92-3.641-.234-.374A9.817 9.817 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    Falar no WhatsApp
+  </a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== CONFIG — EDITE AQUI =====================
+const CONFIG = {
+  // Seu número (só números com DDI 55)
+  SEU_WHATSAPP: '5511911081166',
+
+  // ✅ Web3Forms — notificação por e-mail GRÁTIS, sem servidor
+  // 1. Acesse https://web3forms.com  →  clique em "Get your Access Key"
+  // 2. Digite seu e-mail e copie a chave gerada
+  // 3. Cole aqui dentro das aspas abaixo
+  WEB3FORMS_KEY: 'bbe3ef32-1958-42f6-805d-9fe55f7adc4e',
+
+  // Seu nome
+  CORRETOR_NOME: 'Claudinei'
+};
+// ==============================================================
+
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+async function submitForm() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const tel  = document.getElementById('f-tel').value.trim();
+
+  if(!nome) { toast('Por favor, informe seu nome', 'err'); document.getElementById('f-nome').focus(); return; }
+  if(!tel)  { toast('Por favor, informe seu WhatsApp', 'err'); document.getElementById('f-tel').focus(); return; }
+  if(tel.replace(/\D/g,'').length < 10) { toast('Número de WhatsApp inválido', 'err'); return; }
+
+  // Detectar origem — prioridade: ?origem= > utm_source > referrer
+  const origemParam = getParam('origem') || '';
+  const utmSource   = getParam('utm_source') || '';
+  const referrer    = document.referrer || '';
+  const origemRaw   = origemParam || utmSource || referrer;
+
+  const ORIGEM_MAP = {
+    tiktok:    { label: 'TikTok',    emoji: '🎵' },
+    instagram: { label: 'Instagram', emoji: '📸' },
+    facebook:  { label: 'Facebook',  emoji: '👥' },
+    whatsapp:  { label: 'WhatsApp',  emoji: '📲' },
+    linkedin:  { label: 'LinkedIn',  emoji: '💼' },
+    youtube:   { label: 'YouTube',   emoji: '▶️' },
+    kwai:      { label: 'Kwai',      emoji: '🎬' },
+    google:    { label: 'Google',    emoji: '🔍' },
+    indicacao: { label: 'Indicação', emoji: '🤝' },
+  };
+
+  const origemConfig = ORIGEM_MAP[origemParam.toLowerCase()];
+
+  const origemLabel = origemConfig ? origemConfig.label
+    : origemRaw.includes('instagram') ? 'Instagram'
+    : origemRaw.includes('tiktok')    ? 'TikTok'
+    : (origemRaw.includes('facebook') || origemRaw.includes('fb.com')) ? 'Facebook'
+    : origemRaw.includes('linkedin')  ? 'LinkedIn'
+    : origemRaw.includes('youtube')   ? 'YouTube'
+    : origemRaw.includes('kwai')      ? 'Kwai'
+    : origemRaw.includes('google')    ? 'Google'
+    : utmSource ? utmSource
+    : 'Formulário Direto';
+
+  const origemEmoji = origemConfig ? origemConfig.emoji
+    : origemLabel==='Instagram'?'📸':origemLabel==='TikTok'?'🎵'
+    :origemLabel==='Facebook'?'👥':origemLabel==='LinkedIn'?'💼'
+    :origemLabel==='YouTube'?'▶️':origemLabel==='Kwai'?'🎬'
+    :origemLabel==='WhatsApp'?'📲':origemLabel==='Google'?'🔍':'📋';
+
+  const lead = {
+    id:       Date.now(),
+    nome,
+    tel:      tel.replace(/\D/g,''),
+    email:    document.getElementById('f-email').value.trim(),
+    imovel:   document.getElementById('f-tipo').value,
+    orc:      document.getElementById('f-orcamento').value,
+    zona:     document.getElementById('f-bairro-txt').value || document.getElementById('f-regiao').value || document.getElementById('f-zona').value,
+    origem:   'formulario_site',
+    origemLabel,
+    stage:    'novo',
+    temp:     'hot',
+    obs:      `Interesse: ${document.getElementById('f-tipo').value||'—'} · Orçamento: ${document.getElementById('f-orcamento').value||'—'} · Região: ${document.getElementById('f-bairro-txt').value||document.getElementById('f-regiao').value||document.getElementById('f-zona').value||'—'}`,
+    historico:[ `${new Date().toLocaleDateString('pt-BR')} - Lead captado via Formulário ${origemEmoji} (${origemLabel})` ],
+    data:     new Date().toISOString(),
+    utm_source:   getParam('utm_source')   || '',
+    utm_medium:   getParam('utm_medium')   || '',
+    utm_campaign: getParam('utm_campaign') || ''
+  };
+
+  // UI Loading
+  const btn = document.getElementById('submitBtn');
+  document.getElementById('btnText').style.display = 'none';
+  document.getElementById('btnLoading').style.display = 'flex';
+  btn.disabled = true;
+
+  // ✅ SEMPRE salvar no CRM (mesmo domínio Netlify = mesmo localStorage)
+  try {
+    const crmLeads = JSON.parse(localStorage.getItem('igt_leads') || '[]');
+    crmLeads.unshift(lead);
+    localStorage.setItem('igt_leads', JSON.stringify(crmLeads));
+    // Sinal para o CRM exibir alerta de novo lead
+    localStorage.setItem('igt_novo_lead', JSON.stringify({
+      nome: lead.nome, origemLabel, origemEmoji, ts: Date.now()
+    }));
+  } catch(e) { console.warn('Erro ao salvar no CRM:', e); }
+
+  // ✅ Montar link do CRM com lead em base64 (importação automática ao abrir)
+  const leadBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(lead))));
+  const crmUrl = `${window.location.origin}/index.html?novo_lead=${leadBase64}`;
+
+  // ✅ Mensagem para o corretor (WhatsApp + link de importação CRM)
+  const msgCorretor = `${origemEmoji} *NOVO LEAD — ${origemLabel.toUpperCase()}*\n\n👤 *Nome:* ${lead.nome}\n📱 *WhatsApp:* ${lead.tel}${lead.email?`\n📧 *E-mail:* ${lead.email}`:''}\n\n🏠 *Interesse:* ${lead.imovel||'Não informado'}\n📍 *Região:* ${lead.zona||'Não informada'}\n💰 *Orçamento:* ${lead.orc||'Não informado'}\n\n⏰ ${new Date().toLocaleString('pt-BR')}\n\n🔗 *Importar no CRM:* ${crmUrl}`;
+
+  // ✅ Mensagem de boas-vindas para o cliente
+  const msgLead = `Olá ${lead.nome.split(' ')[0]}! 😊 Aqui é o ${CONFIG.CORRETOR_NOME}, corretor IGT Imóveis.\n\nRecebi seu contato e estou aqui para te ajudar a encontrar o imóvel ideal em São Paulo! 🏛\n\n${lead.imovel?`Vi que você busca: *${lead.imovel}*${lead.zona?' na '+lead.zona:''}${lead.orc?' com orçamento '+lead.orc:''}.\n\n`:''}Quando podemos conversar? Tenho ótimas opções para te mostrar! 🚀`;
+
+  // ✅ Notificação por e-mail via Web3Forms (grátis • sem servidor • web3forms.com)
+  if(CONFIG.WEB3FORMS_KEY && !CONFIG.WEB3FORMS_KEY.includes('SUA-CHAVE')) {
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: CONFIG.WEB3FORMS_KEY,
+          subject: `${origemEmoji} Novo Lead IGT: ${lead.nome}`,
+          from_name: 'Formulário IGT Imóveis',
+          'Nome':       lead.nome,
+          'WhatsApp':   lead.tel,
+          'E-mail':     lead.email || '—',
+          'Interesse':  lead.imovel || '—',
+          'Região':     lead.zona || '—',
+          'Orçamento':  lead.orc || '—',
+          'Origem':     `${origemEmoji} ${lead.origemLabel}`,
+          'Data/Hora':  new Date().toLocaleString('pt-BR'),
+          'Link CRM':   crmUrl
+        })
+      });
+    } catch(e) { console.warn('Web3Forms indisponível:', e); }
+  }
+
+  // ✅ Notifica o corretor via WhatsApp — mobile redireciona, desktop abre nova aba
+  const waUrl = `https://wa.me/${CONFIG.SEU_WHATSAPP}?text=${encodeURIComponent(msgCorretor)}`;
+
+  setTimeout(() => {
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('successMsg').textContent = `${lead.nome.split(' ')[0]}, ${CONFIG.CORRETOR_NOME} entrará em contato com você em instantes! 🚀`;
+    document.getElementById('waCtaBtn').href = `https://wa.me/${CONFIG.SEU_WHATSAPP}?text=${encodeURIComponent(msgLead)}`;
+
+    if(/Mobi|Android/i.test(navigator.userAgent)) {
+      setTimeout(() => { window.location.href = waUrl; }, 2500);
+    } else {
+      setTimeout(() => { window.open(waUrl, '_blank'); }, 1500);
+    }
+  }, 1200);
+}
+function getParam(name) {
+  return new URLSearchParams(window.location.search).get(name) || '';
+}
+
+// ===== BAIRROS POR ZONA (igual ao CRM) =====
+const BAIRROS_FORM = {
+  'Zona Sul': ['Brooklin','Campo Belo','Campo Grande','Chácara Klabin','Ibirapuera','Ipiranga','Itaim Bibi','Jabaquara','Jardim Ângela','Jardim Paulista','Moema','Morumbi','Paraíso','Santo Amaro','Saúde','Vila Mariana','Vila Olímpia','Chácara Flora','Cursino','Granja Julieta','Planalto Paulista','Socorro','Cidade Ademar'],
+  'Zona Oeste': ['Alto de Pinheiros','Butantã','Cidade Jardim','Jardim Europa','Jardim Paulistano','Lapa','Morumbi','Perdizes','Pinheiros','Pompeia','Sumaré','Vila Madalena','Vila Romana','Jardim América','Itaim Bibi','Consolação','Barra Funda'],
+  'Zona Leste': ['Aricanduva','Belém','Carrão','Mooca','Penha','São Mateus','Tatuapé','Vila Formosa','Vila Prudente','Água Rasa','Anália Franco','Cangaíba','Itaquera','São Miguel Paulista','Sapopemba','Vila Guilherme'],
+  'Zona Norte': ['Brasilândia','Cachoeirinha','Casa Verde','Jaçanã','Limão','Mandaqui','Santana','Tremembé','Tucuruvi','Vila Guilherme','Vila Maria','Pirituba','Perus'],
+  'Centro': ['Bela Vista','Bom Retiro','Cambuci','Consolação','Higienópolis','Liberdade','Pari','República','Santa Cecília','Sé','Aclimação','Vila Buarque'],
+  'ABC': ['Santo André','São Bernardo do Campo','São Caetano do Sul','Diadema','Mauá','Ribeirão Pires','Guarulhos','Osasco','Barueri','Alphaville','Santana de Parnaíba','Cotia'],
+  'Interior SP': ['Campinas','Ribeirão Preto','São José dos Campos','Santos','Sorocaba','Jundiaí','Piracicaba','Litoral Sul SP','Litoral Norte SP','Baixada Santista','Outro município SP'],
+};
+
+function filtrarBairrosForm() {
+  const zona = document.getElementById('f-zona').value;
+  const sel = document.getElementById('f-regiao');
+  const hint = document.getElementById('f-bairro-hint');
+  const bairros = BAIRROS_FORM[zona] || [];
+  sel.innerHTML = zona
+    ? `<option value="${zona}">— ${zona} (todos) —</option>` + bairros.map(b=>`<option value="${b}">${b}</option>`).join('')
+    : '<option value="">— Selecione a Zona primeiro —</option>';
+  if(hint) hint.textContent = bairros.length ? `${bairros.length} bairros disponíveis` : '← selecione a zona';
+  document.getElementById('f-bairro-txt').value = '';
+}
+
+
+// Formata telefone enquanto digita
+document.getElementById('f-tel').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g,'');
+  if(v.length <= 2) v = v.replace(/(\d{0,2})/,'($1');
+  else if(v.length <= 7) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+  else v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+  this.value = v.slice(0,15);
+});
+
+// Atualiza link do footer WA
+document.getElementById('footerWa').href = `https://wa.me/${CONFIG.SEU_WHATSAPP}?text=${encodeURIComponent('Olá Claudinei! Vi seu site e gostaria de saber mais sobre os imóveis.')}`;
+</script>
+</body>
+</html>
